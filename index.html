@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1216">
+<title>Masar — a heritage walk in historic Cairo</title>
+<meta name="description" content="Masar is a walking guide for historic Cairo: it finds the monuments within 100 metres of where you stand, tells their stories, rebuilds your route when a place is crowded, shut or the heat is too much, and keeps an anonymous local record of which sites nobody reaches.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1216'/%3E%3Cpath d='M8 24V8l16 16V8' fill='none' stroke='%23C9A227' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="bar__in">
+    <a class="mark" href="#top" aria-label="Masar">
+      <svg class="mark__g" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25V7l16 18V7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span class="mark__t"><b>Masar</b><i data-i18n="markSub">a walk in historic Cairo</i></span>
+    </a>
+    <div class="bar__tools">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">
+        <span class="lang__o is-on" data-lang="en">EN</span><span class="lang__o" data-lang="ar">ع</span>
+      </button>
+      <button class="btn btn--sm" id="locBtn" type="button" data-i18n="locate">Find me</button>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock__in">
+    <div class="dock__txt"><span class="dock__k" id="dockK"></span><b id="dockT"></b></div>
+    <button class="btn btn--gold" id="dockB" type="button"></button>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot__in">
+    <h2 data-i18n="footSimTitle">What is real here, and what is simulated</h2>
+    <p data-i18n="footSim">Real: the monuments, their coordinates, the distances and the stories, plus the ticket prices we could verify. Simulated: how busy a place is, whether it is open, the temperature, and, in demo mode, where you are standing. Those three live signals have no public feed, so they are generated in your browser and marked "sim" wherever they appear. Never treat them as today's conditions.</p>
+    <h2 data-i18n="footPrivTitle">Your data stays in your browser</h2>
+    <p data-i18n="footPriv">Masar keeps a count of which places you reached, in this browser only. No account, no server, no location history, nothing sent anywhere. Clearing site data erases it.</p>
+    <h2 data-i18n="footSrcTitle">Sources</h2>
+    <p data-i18n="footSrc">Coordinates: OpenStreetMap contributors (ODbL). Ticket prices: Ministry of Tourism and Antiquities listing, egymonuments.com, checked 22 December 2026. Stories written for this project from published histories.</p>
+    <p class="foot__base"><span data-i18n="footMade">Built for the Benha University Smart Tourism &amp; Cultural Heritage Hackathon 2027.</span> <span>© 2026 Masar</span></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
