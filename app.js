@@ -62,7 +62,7 @@
   function moveToward(from, to, metres) {
     var d = haversine(from, to);
     if (d <= metres || d < 1) return [to[0], to[1]];
-    var f = metres / d, br = bearing(from, to) * RAD, lat1 = from[0] * RAD, lon1 = from[1] * RAD;
+    var f = metres / R, br = bearing(from, to) * RAD, lat1 = from[0] * RAD, lon1 = from[1] * RAD;
     var lat2 = Math.asin(Math.sin(lat1) * Math.cos(f) + Math.cos(lat1) * Math.sin(f) * Math.cos(br));
     var lon2 = lon1 + Math.atan2(Math.sin(br) * Math.sin(f) * Math.cos(lat1), Math.cos(f) - Math.sin(lat1) * Math.sin(lat2));
     return [lat2 / RAD, lon2 / RAD];
@@ -262,12 +262,12 @@
 
   function chipFor(p) {
     var st = statusOf(p), out = [];
-    if (st === "closed") out.push('<span class="tag tag--bad">' + esc(t("closed")) + ' <span class="sim">' + esc(t("liveSim")) + '</span></span>');
-    else {
-      out.push('<span class="tag tag--ok">' + esc(t("open")) + '</span>');
+    if (st === "closed") {
+      out.push('<span class="tag tag--bad">' + esc(t("closed")) + ' <span class="sim">' + esc(t("liveSim")) + '</span></span>');
+    } else {
       var lbl = st === "packed" ? t("packed") : (st === "busy" ? t("busy") : t("quiet"));
       var cl = st === "packed" ? "tag--bad" : (st === "busy" ? "tag--warn" : "tag--ok");
-      out.push('<span class="tag ' + cl + '">' + esc(lbl) + ' <span class="sim">' + esc(t("liveSim")) + '</span></span>');
+      out.push('<span class="tag ' + cl + '">' + esc(t("open")) + ' · ' + esc(lbl) + ' <span class="sim">' + esc(t("liveSim")) + '</span></span>');
     }
     if (S.heat >= M.sim.heatLimit) out.push('<span class="tag tag--warn">' + esc(t("hot")) + ' ' + num(Math.round(S.heat)) + '° <span class="sim">' + esc(t("liveSim")) + '</span></span>');
     if (S.visited[p.id]) out.push('<span class="tag tag--seen">' + esc(t("visited")) + '</span>');
