@@ -20,6 +20,7 @@
     live: {},             // id -> {crowd, closed, surge}
     tick: 0,
     visited: {},          // id -> true, this session
+    demoMoved: false,     // the stand-in visitor has actually walked
     stats: null,
     timers: [],
     built: false
@@ -166,6 +167,7 @@
   }
   function checkReached() {
     if (!S.pos) return;
+    if (!S.posReal && !S.demoMoved) return;   // a stand-in position has not "reached" anything yet
     PL.forEach(function (p) {
       if (!S.visited[p.id] && haversine(S.pos, p.ll) <= M.visitRadius) recordVisit(p);
     });
@@ -210,8 +212,8 @@
     var where, sub, cls = "";
     if (S.mode === "locating") { where = t("locating"); sub = ""; }
     else if (!S.pos) { where = t("whereUnknown"); sub = ""; }
-    else if (S.demo) { where = t("whereDemo") + " · " + L(near.place.n); sub = S.mode === "far" ? fmt(t("subFar"), { km: num((near.m / 1000).toFixed(0)) }) : (S.mode === "denied" ? t("subDenied") : t("subDemo")); }
-    else { where = t("whereReal") + " · " + L(near.place.n); sub = fmt(t("subReal"), { acc: num(S.acc == null ? 30 : Math.round(S.acc)) }); }
+    else if (S.demo) { where = t("whereDemo"); sub = S.mode === "far" ? fmt(t("subFar"), { km: num((near.m / 1000).toFixed(0)) }) : (S.mode === "denied" ? t("subDenied") : t("subDemo")); }
+    else { where = t("whereReal"); sub = fmt(t("subReal"), { acc: num(S.acc == null ? 30 : Math.round(S.acc)) }); }
 
     var big = within.length
       ? '<div class="big"><b>' + num(within.length) + '</b><span>' + esc(fmt(t("countNear"), { r: num(M.radius) })) + '<br>' + esc(t("countNearSub")) + '</span></div>'
@@ -437,6 +439,7 @@
     }
     if (!target) return;
     S.pos = moveToward(S.pos, target.ll, 60);
+    S.demoMoved = true;
     checkReached(); rebuild("moved"); refresh();
   }
   function toggleAuto() {

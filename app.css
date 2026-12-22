@@ -12,9 +12,9 @@
   --ff-ar-b:"Cairo","Manrope",sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);
+  margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--ff-b);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
 }
 html[dir="rtl"] body{font-family:var(--ff-ar-b);line-height:1.85}
@@ -92,10 +92,10 @@ html[dir="rtl"] .sim{letter-spacing:0;text-transform:none;font-size:10.5px}
 html[dir="rtl"] .status__where{letter-spacing:.04em;text-transform:none;font-size:12.5px}
 .status__name{font-size:clamp(23px,6vw,32px);margin-block-start:6px;color:var(--sand)}
 .status__sub{font-size:13px;color:rgba(242,234,218,.74);margin-block-start:6px}
-.big{display:flex;align-items:baseline;gap:8px;margin-block-start:16px;flex-wrap:wrap}
+.big{display:flex;align-items:center;gap:12px;margin-block-start:16px;flex-wrap:wrap}
 .big b{font-family:var(--ff-d);font-size:44px;line-height:1;color:var(--gold-lt)}
 html[dir="rtl"] .big b{font-family:var(--ff-ar-b);font-size:38px}
-.big span{font-size:12.5px;color:rgba(242,234,218,.8);max-width:22ch;line-height:1.4}
+.big span{font-size:12.5px;color:rgba(242,234,218,.8);flex:1 1 170px;line-height:1.5}
 .mode{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:16px}
 .mode__b{
   font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
